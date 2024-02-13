@@ -1,3 +1,7 @@
+# Remarks
+
+This artictle does **not** contain **complete** solution. It's just a view on some layers while building a system.
+
 # Mind map
 Let's consider the overall considerations and ideas first.
 
