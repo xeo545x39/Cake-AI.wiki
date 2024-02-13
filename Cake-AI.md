@@ -150,14 +150,14 @@ public class OrderController : CakeController
     [HttpPost]
     public async Task<IActionResult> Post(Order order)
         => await this.Validator<CreateOrderInValidator>(order)
-        .Catch<InvalidRequestException>()
-        .WithResult(BadRequest())
-        .Act(
+            .Catch<InvalidRequestException>()
+            .WithResult(BadRequest())
+            .Act(
             _orderService.CreateOrderAsync(order))
-        .HasValidator<CreateOrderOutValidator>, result => result)
-        .Catch<UnauthorizedException>()
-        .WithResult(Unauthorized())
-        .WithFinalResult(Created());
+            .HasValidator<CreateOrderOutValidator>, result => result)
+            .Catch<UnauthorizedException>()
+            .WithResult(Unauthorized())
+            .WithFinalResult(Created());
 }
 ```
 ### Baking API
