@@ -118,3 +118,46 @@ Now let's focues on Baking System. Here operations connected with real world pro
 
 ![c4-container2 drawio](https://github.com/xeo545x39/cake-ai/assets/10615919/de3e0426-48ec-4bdb-a3dd-836a3323b52b)
 
+## Components
+
+
+
+## Code
+
+### Ordering API
+
+Let's take a look on Ordering API Order controller:
+
+```csharp
+public class OrderController : CakeController
+{
+    [HttpGet("{id:int}")]
+    public async Task<IActionResult> Get(int id)
+        => await this.Validator<GetOrderInValidator>(id)
+            .Catch<InvalidRequestException>()
+            .WithResult(BadRequest())
+            .Act( 
+                _orderService.GetOrderAsync(id)) // Act takes a Task, so no await needed
+            .HasValidator<GetOrderOutValidator>, result => result)
+            .Catch<MissingDataException>()
+            .WithResult(NotFound())
+            .WithFinalResult(Ok());
+            
+    [HttpPost]
+    public async Task<IActionResult> Post(Order order)
+        => await this.Validator<CreateOrderInValidator>(order)
+        .Catch<InvalidRequestException>()
+        .WithResult(BadRequest())
+        .Act(
+            _orderService.CreateOrderAsync(order))
+        .HasValidator<CreateOrderOutValidator>, result => result)
+        .Catch<UnauthorizedException>()
+        .WithResult(Unauthorized())
+        .WithFinalResult(Created());
+}
+```
+### Baking API
+
+#### Database
+
+![baking-api-db](https://github.com/xeo545x39/cake-ai/assets/10615919/79d59091-7c46-4cb8-beef-e7af264b8089)
