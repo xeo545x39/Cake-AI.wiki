@@ -153,7 +153,7 @@ public class OrderController : CakeController
             .Catch<InvalidRequestException>()
             .WithResult(BadRequest())
             .Act(
-            _orderService.CreateOrderAsync(order))
+                _orderService.CreateOrderAsync(order))
             .HasValidator<CreateOrderOutValidator>, result => result)
             .Catch<UnauthorizedException>()
             .WithResult(Unauthorized())
