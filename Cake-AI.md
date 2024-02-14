@@ -168,7 +168,9 @@ public class OrderController : CakeController
 
 #### Orchestrator
 
-Here is an implementation of `AiChefOrchestrator` which manage cooking process with remote robots.
+Here is an implementation of `AiChefOrchestrator` which manage cooking process with remote robots. We send some events after specific steps completed to achieve something like this on UI:
+
+![order-status](https://github.com/xeo545x39/Cake-AI/assets/10615919/dff2f5bd-ce2a-4b24-bee0-1ffacebd015c)
 
 ```csharp
 public class AiChefOrchestrator(ILogger logger, GrpcChannel channel, IPublishEndpoint publishEndpoint)
