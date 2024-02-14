@@ -113,7 +113,7 @@ Let's see what is in the system context - an abstract view on all parts.
 ## Containers
 
 ### Ordering System
-In a little deeper layer we can see one of systems - Ordering System - a system which customer can make an order in.
+In a little deeper layer we can see one of systems - Ordering System - a system in which customer can make an order.
 
 ![c4-container drawio](https://github.com/xeo545x39/cake-ai/assets/10615919/48f49bcd-d690-4517-a7e2-6af01455bdcc)
 
