@@ -115,7 +115,7 @@ Let's see what is in the system context - an abstract view on all parts.
 ### Ordering System
 In a little deeper layer we can see one of systems - Ordering System - a system in which customer can make an order.
 
-![c4-container drawio](https://github.com/xeo545x39/cake-ai/assets/10615919/48f49bcd-d690-4517-a7e2-6af01455bdcc)
+![c4-container](https://github.com/xeo545x39/Cake-AI/assets/10615919/a2b652b6-149e-42ed-85fd-df738b1c0b7b)
 
 ### Baking system
 Now let's focues on Baking System. Here operations connected with real world processes are performed like baking, storing things, instrumenting robots.
