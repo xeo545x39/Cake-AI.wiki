@@ -93,6 +93,7 @@ Also we know that baking process will start only for fixed amount of orders, whe
 
 # Architecture
 
+## Parameters
 We can extract some key architecture parameters according to business requirements:
 1. Maintainability and Extensibility
    - as baking process is not constant - it can change in any time due to new food components, due to machinery replacement or just recipes for pre-ingredients are changed - the system should be adjustable to these conditions
@@ -103,6 +104,20 @@ We can extract some key architecture parameters according to business requiremen
 4. Scalability
    - knowing the fact that there are some periods in which customer order more than usual (e.g. national celebrations, summer etc.), the system should handle scalability properly to handle all customers requests
 
+## Technology
+
+Our stack for existing .NET teams could be as below:
+* Backend
+> API - ASP.NET Core - as one of industry standards for building API
+> Cache - Redis - a modern cache provider
+> Database - MS SQL - we assume only structured data
+> Authentication - OAuth2/Azure Entra - as one of industry standards for authentication and authorization
+> Queue - Azure Service Bus - as one of industry standards for messaging
+> Containers - Docker - a popular contenerization platform
+
+* Frontend
+> Angular - for web app development
+> SignalR - for real-time notifications like statuses
 
 ## System context
 
