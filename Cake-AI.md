@@ -165,3 +165,114 @@ public class OrderController : CakeController
 #### Database
 
 ![baking-api-db](https://github.com/xeo545x39/cake-ai/assets/10615919/79d59091-7c46-4cb8-beef-e7af264b8089)
+
+#### Orchestrator
+
+Here is an implementation of `AiChefOrchestrator` which manage cooking process with remote robots.
+
+```csharp
+public class AiChefOrchestrator(ILogger logger, GrpcChannel channel, IPublishEndpoint publishEndpoint)
+    : IAiChefOrchestrator
+{
+    public async Task BakeAsync(Cake cake)
+    {
+        var successfulResponses = new Stack<CookingResponse>();
+        var aiChefService = new AiChefService.AiChefServiceClient(channel);
+
+        using var stream = aiChefService.Execute();
+
+        var request = CreateRequest(cake);
+
+        await stream.RequestStream.WriteAsync(request);
+
+        await foreach (var response in stream.ResponseStream.ReadAllAsync())
+        {
+            logger.ForInfoEvent()
+                .Message($"Baking process step - {response.TypeCase.ToString()}")
+                .Property("cake", cake.Id)
+                .Log();
+
+            if (!response.IsSuccessful)
+            {
+                await HandleFailureAsync(cake, stream, response, successfulResponses);
+            }
+
+            await SendEventsAsync(cake, response);
+
+            successfulResponses.Push(response);
+        }
+    }
+
+    private CookingRequest CreateRequest(Cake cake)
+    {
+        var request = new CookingRequest()
+        {
+            StartCooking = new StartCooking(),
+            CakeId = cake.Id,
+        };
+
+        request.StartCooking.Ingredient.AddRange(
+            cake.Ingredients.Select(
+                x => new global::Ingredient()
+                {
+                    Volume = x.Volume,
+                    Id = x.Id
+                }));
+
+        return request;
+    }
+
+    private async Task HandleFailureAsync(
+        Cake cake,
+        AsyncDuplexStreamingCall<CookingRequest, CookingResponse> stream,
+        CookingResponse response,
+        Stack<CookingResponse> successfulResponses)
+    {
+        await stream.RequestStream.WriteAsync(
+            new CookingRequest()
+            {
+                StopCooking = new StopCooking(),
+                CakeId = cake.Id
+            });
+
+        logger.ForErrorEvent()
+            .Message($"Error occured in baking process - {response.FailedReason}")
+            .Property("successful-steps", successfulResponses)
+            .Log();
+
+        throw new BakingException(response.FailedReason);
+    }
+
+    private async Task SendEventsAsync(Cake cake, CookingResponse response)
+    {
+        var stepChangedEvent =
+            new CookingStepChanged
+            {
+                CakeId = cake.Id
+            };
+
+        switch (response.TypeCase)
+        {
+            case CookingResponse.TypeOneofCase.MixIngredients:
+
+                stepChangedEvent.Step = CookingStep.MixingIngredients;
+
+                break;
+
+            case CookingResponse.TypeOneofCase.PutIntoOven:
+
+                stepChangedEvent.Step = CookingStep.Baking;
+
+                break;
+
+            case CookingResponse.TypeOneofCase.GiveBackCake:
+
+                stepChangedEvent.Step = CookingStep.Ready;
+
+                break;
+        }
+
+        await publishEndpoint.Publish(stepChangedEvent);
+    }
+}
+```
