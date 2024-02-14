@@ -124,7 +124,11 @@ Now let's focues on Baking System. Here operations connected with real world pro
 
 ## Components
 
+### Baking API
 
+We consider such a model for integration with AI Chef service:
+
+![baking-api-ai-chef-integration](https://github.com/xeo545x39/Cake-AI/assets/10615919/72f5d682-eb78-4531-8bea-09b92ee557a3)
 
 ## Code
 
