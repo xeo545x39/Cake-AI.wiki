@@ -114,11 +114,14 @@ Our stack for existing .NET teams could be as below:
 * Database - MS SQL - we assume only structured data
 * Authentication - OAuth2/Azure Entra - as one of industry standards for authentication and authorization
 * Queue - RabbitMQ - a fast service bus
-* Containers - Docker - a popular contenerization platform
 
 **Frontend**:
 * Angular - for web app development
 * SignalR - for real-time notifications like statuses
+
+**Infrastructure**:
+* Containers - Docker - a popular contenerization platform
+* Observability - Grafana Cloud - a great solution for logs, metrics, analytics
 
 ## System context
 
