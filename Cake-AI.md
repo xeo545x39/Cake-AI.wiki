@@ -113,7 +113,7 @@ Our stack for existing .NET teams could be as below:
 * Cache - Redis - a modern cache provider
 * Database - MS SQL - we assume only structured data
 * Authentication - OAuth2/Azure Entra - as one of industry standards for authentication and authorization
-* Queue - Azure Service Bus - as one of industry standards for messaging
+* Queue - RabbitMQ - a fast service bus
 * Containers - Docker - a popular contenerization platform
 
 **Frontend**:
