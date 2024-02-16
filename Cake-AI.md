@@ -114,6 +114,7 @@ Our stack for existing .NET teams could be as below:
 * Database - MS SQL - we assume only structured data
 * Authentication - OAuth2/Azure Entra - as one of industry standards for authentication and authorization
 * Queue - RabbitMQ - a fast service bus
+* Resiliency - Polly - a popular framework for resiliency
 
 **Frontend**:
 * Angular - for web app development
