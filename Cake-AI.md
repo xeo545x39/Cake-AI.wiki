@@ -235,22 +235,35 @@ public class AiChefOrchestrator(ILogger logger, GrpcChannel channel, IPublishEnd
         var request = CreateRequest(cake);
 
         await stream.RequestStream.WriteAsync(request);
-
-        await foreach (var response in stream.ResponseStream.ReadAllAsync())
+        
+         // we have GRPC retry policy, but here we catch fatal errors
+        try
         {
-            logger.ForInfoEvent()
-                .Message($"Baking process step - {response.TypeCase.ToString()}")
-                .Property("cake", cake.Id)
+            await foreach (var response in stream.ResponseStream.ReadAllAsync())
+            {
+                logger.ForInfoEvent()
+                    .Message($"Baking process step - {response.TypeCase.ToString()}")
+                    .Property("cake", cake.Id)
+                    .Log();
+
+                if (!response.IsSuccessful)
+                {
+                    await HandleFailureAsync(cake, stream, response, successfulResponses);
+                }
+
+                await SendEventsAsync(cake, response);
+
+                successfulResponses.Push(response);
+            }
+        }
+        catch (GrpcException e)
+        {
+            // logger is injected with contextual correlationId, no need to pass additional values
+            logger.ForFatalEvent()
+                .Message("Fatal error occured during communication with AI chef")
                 .Log();
 
-            if (!response.IsSuccessful)
-            {
-                await HandleFailureAsync(cake, stream, response, successfulResponses);
-            }
-
-            await SendEventsAsync(cake, response);
-
-            successfulResponses.Push(response);
+            throw;
         }
     }
 
