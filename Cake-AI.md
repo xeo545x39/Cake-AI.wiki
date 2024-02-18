@@ -81,6 +81,31 @@ flowchart LR
 
 ```
 
+# States
+
+Let's take a look at state diagram for our system:
+
+```mermaid
+stateDiagram-v2
+    PaymentError: Payment error
+    Unpaid: Unpaid
+    DeliveryProblem: Delivery problem
+
+    [*] --> Ordered
+    Ordered --> Paid
+    Ordered --> Unpaid
+    Unpaid --> [*]
+    Ordered --> PaymentError
+    PaymentError --> Ordered
+    Paid  --> Baking
+    Baking --> Ready
+    Ready --> Delivering
+    Delivering --> DeliveryProblem
+    DeliveryProblem --> Delivering
+    Delivering --> Done
+    Done --> [*]
+```
+
 # Business considerations
 
 According to UK market in 2012 there were 139 million kilograms of cake sold. Assuming that a medium-size typical weight is around 2kg it gives us almost 70 millions of cakes per year = about 6 million per month = about 200 thousands per day.
