@@ -236,7 +236,7 @@ public class AiChefOrchestrator(ILogger logger, GrpcChannel channel, IPublishEnd
 
         await stream.RequestStream.WriteAsync(request);
         
-         // we have GRPC retry policy, but here we catch fatal errors
+        // we have GRPC retry policy, but here we catch fatal errors
         try
         {
             await foreach (var response in stream.ResponseStream.ReadAllAsync())
