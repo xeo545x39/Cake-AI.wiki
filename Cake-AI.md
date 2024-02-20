@@ -230,14 +230,14 @@ public class AiChefOrchestrator(ILogger logger, GrpcChannel channel, IPublishEnd
         var successfulResponses = new Stack<CookingResponse>();
         var aiChefService = new AiChefService.AiChefServiceClient(channel);
 
-        using var stream = aiChefService.Execute();
-
-        await stream.RequestStream.WriteAsync(
-            CreateRequest(cake));
-        
         // we have gRPC retry policy, but here we catch fatal errors
         try
         {
+            using var stream = aiChefService.Execute();
+
+            await stream.RequestStream.WriteAsync(
+                CreateRequest(cake));
+        
             await foreach (var response in stream.ResponseStream.ReadAllAsync())
             {
                 logger.ForInfoEvent()
@@ -311,7 +311,7 @@ public class AiChefOrchestrator(ILogger logger, GrpcChannel channel, IPublishEnd
     {
         using var rollbackStream = aiChefService.Rollback();
 
-        while (successfulResponses.Pop.Count > 0)
+        while (successfulResponses.Count > 0)
         {
             rollbackStream.RequestStream.WriteAsync(
                 new RollbackRequest
