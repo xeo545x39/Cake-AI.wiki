@@ -121,7 +121,7 @@ Also we know that baking process will start only for fixed amount of orders, whe
 
 ## Flow
 
-![flow drawio](https://github.com/xeo545x39/Cake-AI/assets/10615919/b23d78a1-1ec6-4e6d-88a8-86c2717625b7)
+![flow drawio](https://github.com/xeo545x39/Cake-AI/assets/10615919/50489f51-b301-453c-bc88-cde0cc0084a3)
 
 # Architecture
 
