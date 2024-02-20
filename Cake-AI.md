@@ -2,6 +2,8 @@
 
 <ins>This artictle does **not** contain **complete** solution</ins>. It's just a view on some layers while building a system.
 
+Use menu on the right [→] to navigate through sections.
+
 # Mind map
 Let's consider the overall considerations and ideas first.
 
