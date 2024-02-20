@@ -110,6 +110,7 @@ stateDiagram-v2
 
 # Business considerations
 
+## Target
 According to UK market in 2012 there were 139 million kilograms of cake sold. Assuming that a medium-size typical weight is around 2kg it gives us almost 70 millions of cakes per year = about 6 million per month = about 200 thousands per day.
 
 For our example let's consider that our company want to share much many bigger market (x10) from which 30% are internet sales. It gives us about 600k orders per day, so about **416 per minute**. Per year it would be **219 million of orders**.
@@ -117,6 +118,10 @@ For our example let's consider that our company want to share much many bigger m
 We are assuming that the number of 600k orders is a result of **6 million visitors**, so 10% of site visitors will be our customers.
 
 Also we know that baking process will start only for fixed amount of orders, when ovens are full, so we can use **maximum eco-approach for power compsumption**. That means that we should be ready for some **internal data peaks** - when ovens finish baking process there are many messages published about process finished simultaneously. 
+
+## Flow
+
+![flow drawio](https://github.com/xeo545x39/Cake-AI/assets/10615919/b23d78a1-1ec6-4e6d-88a8-86c2717625b7)
 
 # Architecture
 
