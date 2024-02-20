@@ -227,6 +227,8 @@ public class AiChefOrchestrator(ILogger logger, GrpcChannel channel, IPublishEnd
 {
     public async Task BakeAsync(Cake cake)
     {
+        Guard.Against.Null(cake, nameof(cake));
+
         var successfulResponses = new Stack<CookingResponse>();
         var aiChefService = new AiChefService.AiChefServiceClient(channel);
 
