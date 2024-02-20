@@ -1,0 +1,1 @@
+Copyright @ Emilian Pawlik 2024
