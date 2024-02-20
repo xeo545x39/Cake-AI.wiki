@@ -313,11 +313,11 @@ public class AiChefOrchestrator(ILogger logger, GrpcChannel channel, IPublishEnd
 
     private void HandleRollbackAsync(AiChefServiceClient aiChefService, Stack<CookingResponse> successfulResponses)
     {
-        using var rollbackStream = aiChefService.Rollback();
+        using var stream = aiChefService.Rollback();
 
         while (successfulResponses.Count > 0)
         {
-            rollbackStream.RequestStream.WriteAsync(
+            stream .RequestStream.WriteAsync(
                 new RollbackRequest
                 {
                     OriginRequest = successfulResponses.Pop()
