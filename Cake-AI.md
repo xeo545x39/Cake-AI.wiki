@@ -232,11 +232,10 @@ public class AiChefOrchestrator(ILogger logger, GrpcChannel channel, IPublishEnd
 
         using var stream = aiChefService.Execute();
 
-        var request = CreateRequest(cake);
-
-        await stream.RequestStream.WriteAsync(request);
+        await stream.RequestStream.WriteAsync(
+            CreateRequest(cake));
         
-        // we have GRPC retry policy, but here we catch fatal errors
+        // we have gRPC retry policy, but here we catch fatal errors
         try
         {
             await foreach (var response in stream.ResponseStream.ReadAllAsync())
@@ -256,12 +255,17 @@ public class AiChefOrchestrator(ILogger logger, GrpcChannel channel, IPublishEnd
                 successfulResponses.Push(response);
             }
         }
-        catch (GrpcException e)
+        catch (RpcException e)
         {
             // logger is injected with contextual correlationId, no need to pass additional values
             logger.ForFatalEvent()
                 .Message("Fatal error occured during communication with AI chef")
+                .Exception(e)
+                .Property("debug-info", e.Trailers)
+                .Property("details", e.Status.Details)
                 .Log();
+
+            HandleRollbackAsync(aiChefService, successfulResponses);
 
             throw;
         }
@@ -277,11 +281,7 @@ public class AiChefOrchestrator(ILogger logger, GrpcChannel channel, IPublishEnd
 
         request.StartCooking.Ingredient.AddRange(
             cake.Ingredients.Select(
-                x => new global::Ingredient()
-                {
-                    Volume = x.Volume,
-                    Id = x.Id
-                }));
+                _mapper.Map<Ingredient>);
 
         return request;
     }
@@ -307,6 +307,20 @@ public class AiChefOrchestrator(ILogger logger, GrpcChannel channel, IPublishEnd
         throw new BakingException(response.FailedReason);
     }
 
+    private void HandleRollbackAsync(AiChefServiceClient aiChefService, Stack<CookingResponse> successfulResponses)
+    {
+        using var rollbackStream = aiChefService.Rollback();
+
+        while (successfulResponses.Pop.Count > 0)
+        {
+            rollbackStream.RequestStream.WriteAsync(
+                new RollbackRequest
+                {
+                    OriginRequest = successfulResponses.Pop()
+                });
+        }
+    }
+
     private async Task SendEventsAsync(Cake cake, CookingResponse response)
     {
         var stepChangedEvent =
@@ -315,28 +329,11 @@ public class AiChefOrchestrator(ILogger logger, GrpcChannel channel, IPublishEnd
                 CakeId = cake.Id
             };
 
-        switch (response.TypeCase)
-        {
-            case CookingResponse.TypeOneofCase.MixIngredients:
-
-                stepChangedEvent.Step = CookingStep.MixingIngredients;
-
-                break;
-
-            case CookingResponse.TypeOneofCase.PutIntoOven:
-
-                stepChangedEvent.Step = CookingStep.Baking;
-
-                break;
-
-            case CookingResponse.TypeOneofCase.GiveBackCake:
-
-                stepChangedEvent.Step = CookingStep.Ready;
-
-                break;
-        }
+        stepChangedEvent.Step = _mapper.Map<CookingStep>(response.TypeCase);
 
         await publishEndpoint.Publish(stepChangedEvent);
     }
 }
+
+public record struct CookingStepChanged { ... }
 ```
