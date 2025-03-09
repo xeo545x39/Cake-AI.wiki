@@ -17,6 +17,8 @@ Also we know that baking process will start only for fixed amount of orders, whe
 
 Order retention is not critical as it's not something important, let's say we want to keep orders in history for 1 year.
 
+Customers should be able to easily create account. No one want's to fill their data once again just to order a cake. Let's allow people to use their existing accounts, so we are going to use B2C authentication in parallel with standard accounts.
+
 # Mind map
 Let's consider the overall considerations and ideas first.
 
@@ -130,13 +132,16 @@ stateDiagram-v2
 ## Parameters
 We can extract some key architecture parameters according to business requirements:
 1. Maintainability and Extensibility
-   - as baking process is not constant - it can change in any time due to new food components, due to machinery replacement or just recipes for pre-ingredients are changed - the system should be adjustable to these conditions
+   - as baking process is not constant - it can change in any time due to new food components, due to machinery replacement or just recipes for pre-ingredients are changed - the system should be adjustable to these conditions. Also adding new features like interactive decorating etc. The system should be able to have new features even on big throughput without disaster. Clean architecture is needed and can be achieved by early conventions forced by development teams and a valid software architecture approach. On that scale Domain-Driven Design would be a good practice to respect all business rules and keep architecture clean as possible.
 2. Security
-   - because we act with food and meals the system should be secured enough to prevent some unauthorized access and operations
+   - because we act with food and meals the system should be secured enough to prevent some unauthorized access and operations. Also a fail during peaks would be a disaster. Let's consider a case in which we have an isolated environment (by network). Also we need 
+   - we don't want to be our unfair competitors affect our process - let's consider some DDoS protection and popular attacks by introducing WAF.
 3. Performance
-   - when talking about real world machinery and production process of cakes we should take care of our system be fast enough to not block physical devices
+   - when talking about real world machinery and production process of cakes we should take care of our system be fast enough to not block physical devices.
 4. Scalability
-   - knowing the fact that there are some periods in which customer order more than usual (e.g. national celebrations, summer etc.), the system should handle scalability properly to handle all customers requests
+   - knowing the fact that there are some periods in which customer order more than usual (e.g. celebrations etc.), the system should handle scalability properly to handle all customers requests. We need to properly balance traffic and scale workstation.
+5. Resiliency
+   - Broken order or even workstation should not affect others. We need a consistent process
 
 ## Technology
 
