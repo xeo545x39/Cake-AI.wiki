@@ -146,22 +146,29 @@ We can extract some key architecture parameters according to business requiremen
 
 ## Technology
 
+Such good scalability needs a good cloud provider. Azure would be a good choice.
+
 Our stack for existing .NET teams could be as below:
+
+**Infrastructure**
+* multi-regions (disaster fallback)
+* multi-instance for scalability
+* proper IAM for cloud resources
+* network isolation (aka ASE)
 
 **Backend**:
 * API - ASP.NET Core - as one of industry standards for building API, we are assuming that we have already teams in this technology. It's good enough for such complex solution for it's clearness and predictability.
 * Cache - Redis - a modern cache provider
-* Database - MS SQL - we assume only structured data. Mentioned 200 millions of orders per year, assuming that 1 order is 10 columns * 100 bytes record = 200 GiB only for orders for 1 year retention. We need also space for other entites like local accounts (not B2C), 
-* Authentication - OAuth2/Azure Entra - as one of industry standards for authentication and authorization
-* Queue - RabbitMQ - a fast service bus
+* Database - MS SQL - we assume only structured data. Mentioned 200 millions of orders per year, assuming that 1 order is 10 columns * 100 bytes record = 200 GiB only for orders for 1 year retention. We need also space for other entites like local accounts (not B2C) etc. 
+* Authentication - OAuth2/Azure Entra (B2C) - as one of industry standards for authentication and authorization
+* Queue - Azure Service Bus - scalable service bus
 * Resiliency - Polly - a popular framework for resiliency
 
 **Frontend**:
 * Angular - for web app development
 * SignalR - for real-time notifications like statuses
 
-**Infrastructure**:
-* Containers - Docker - a popular contenerization platform
+**Other**:
 * Observability - Grafana Cloud - a great solution for logs, metrics, analytics
 
 ## System context
