@@ -137,20 +137,21 @@ We can extract some key architecture parameters according to business requiremen
    - because we act with food and meals the system should be secured enough to prevent some unauthorized access and operations. Also a fail during peaks would be a disaster. Let's consider a case in which we have an isolated environment (by network). Also we need 
    - we don't want to be our unfair competitors affect our process - let's consider some DDoS protection and popular attacks by introducing WAF.
 3. Performance
-   - when talking about real world machinery and production process of cakes we should take care of our system be fast enough to not block physical devices.
+   - when talking about real world machinery and production process of cakes we should take care of our system be fast enough to not block physical devices. Using some cache approaches, async programming and properly using messaging and store technologies would be enough.
 4. Scalability
    - knowing the fact that there are some periods in which customer order more than usual (e.g. celebrations etc.), the system should handle scalability properly to handle all customers requests. We need to properly balance traffic and scale workstation.
 5. Resiliency
-   - Broken order or even workstation should not affect others. We need a consistent process
+   - Broken order or even workstation should not affect others. We need a consistent process with error handling on each step and have some plan B for every case. No physical machines left available in a current factory? Let's delegate baking to another instance.
+
 
 ## Technology
 
 Our stack for existing .NET teams could be as below:
 
 **Backend**:
-* API - ASP.NET Core - as one of industry standards for building API
+* API - ASP.NET Core - as one of industry standards for building API, we are assuming that we have already teams in this technology. It's good enough for such complex solution for it's clearness and predictability.
 * Cache - Redis - a modern cache provider
-* Database - MS SQL - we assume only structured data
+* Database - MS SQL - we assume only structured data. Mentioned 200 millions of orders per year, assuming that 1 order is 10 columns * 100 bytes record = 200 GiB only for orders for 1 year retention. We need also space for other entites like local accounts (not B2C), 
 * Authentication - OAuth2/Azure Entra - as one of industry standards for authentication and authorization
 * Queue - RabbitMQ - a fast service bus
 * Resiliency - Polly - a popular framework for resiliency
